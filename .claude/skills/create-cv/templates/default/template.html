@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  Default CV template. Fill each {{SLOT}} from data/cv.yaml.
+  Each block marked REPEAT is one example: write one copy per item, then delete
+  the REPEAT comments and all other template comments.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{NAME}}'s CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="cv.css" />
+  </head>
+  <body>
+    <div class="page">
+      <main id="main">
+        <header id="title">
+          <h1>{{NAME}}</h1>
+          <p>{{INTRO}}</p>
+        </header>
+
+        <!-- REPEAT: one section per rendered section, in this order:
+             YAML key           SECTION_ID             SECTION_TITLE           SECTION_ICON
+             work_experience    work-experience        Work Experience         fa-suitcase
+             education          education              Education               fa-graduation-cap
+             software           open-source-software   Open-source software    fa-chart-line
+             academic_articles  selected-publications  Selected Publications   fa-book -->
+        <section class="main-block" id="{{SECTION_ID}}">
+          <h2><i class="fas {{SECTION_ICON}}"></i> {{SECTION_TITLE}}</h2>
+
+          <!-- Only in selected-publications: the publications_aside note.
+               Delete this div from the other sections. -->
+          <div class="section-aside">{{SECTION_ASIDE}}</div>
+
+          <!-- REPEAT: one block per entry with in_cv: true, in file order. -->
+          <div class="blocks">
+            <!-- Dates: start and end -> <span>{{END}}</span><span>{{START}}</span>
+                 start only (ongoing) -> <span>Present</span><span>{{START}}</span>
+                 one year only        -> <span>{{YEAR}}</span>
+                 no dates             -> leave the div empty -->
+            <div class="date"><span>{{END}}</span><span>{{START}}</span></div>
+            <div class="decorator"></div>
+            <div class="details">
+              <header>
+                <h3>{{TITLE}}</h3>
+                <!-- Omit .place if no institution; omit .location if no location. -->
+                <span class="place">{{INSTITUTION}}</span>
+                <span class="location"><i class="fas fa-map-marker-alt"></i> {{LOCATION}}</span>
+              </header>
+              <ul>
+                <!-- REPEAT: one li per bullet. -->
+                <li>{{BULLET}}</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside id="aside">
+        <p class="web-only">
+          <a href="https://github.com/dzhang32/cv/raw/gh-pages/dz_cv.pdf"><i class="fas fa-download"></i> Download a PDF of this CV</a>
+        </p>
+        <p class="print-only">View this CV online at <a href="https://dzhang32.github.io/cv/">dzhang32.github.io/cv</a></p>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <ul>
+            <!-- REPEAT: one li per contact. A bare email becomes a mailto: link. -->
+            <li><i class="{{ICON}}"></i> {{CONTACT}}</li>
+          </ul>
+        </section>
+
+        <section id="languages">
+          <h2>Languages</h2>
+          <ul>
+            <!-- REPEAT: one li per skills.languages item. -->
+            <li><i class="{{ICON}}"></i> {{SKILL}}</li>
+          </ul>
+        </section>
+
+        <section id="technologies">
+          <h2>Technologies</h2>
+          <ul>
+            <!-- REPEAT: one li per skills.technologies item. -->
+            <li><i class="{{ICON}}"></i> {{SKILL}}</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </body>
+</html>

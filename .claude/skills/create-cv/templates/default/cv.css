@@ -1,0 +1,349 @@
+/* Default CV template. A plain HTML/CSS rebuild of the pagedown html_resume look. */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&family=Hahmlet:wght@400&display=swap");
+
+:root {
+  --page-width: 8.5in;
+  --page-height: 11in;
+  --margin-top: 0.6in;
+  --margin-bottom: 0.6in;
+  --margin-left: 0.2in;
+  --sidebar-width: 2.2in;
+  --sidebar-background-color: #f7fbff;
+  --root-font-size: 12pt;
+  --row-blocks-padding-top: 0.5rem;
+  --date-block-width: 0.7in;
+  --decorator-horizontal-margin: 0.2in;
+  --decorator-outer-offset-top: 10px;
+  --decorator-outer-offset-left: -6.5px;
+  --decorator-border-width: 1px;
+  --decorator-outer-dim: 10px;
+  --decorator-border: 2px solid #bdd7e7;
+  --decorator-dot-color: #08306b;
+  --title-icon-offset-left: calc(-17pt - 0.25 * var(--root-font-size));
+}
+
+/* Vertical page margins are zero so the sidebar background reaches the page edges.
+   .page adds the top and bottom space back on every page (box-decoration-break). */
+@page {
+  size: letter portrait;
+  margin: 0 0 0 var(--margin-left);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--root-font-size);
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  font-weight: 300;
+  line-height: 1.3;
+  color: #444;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-weight: 400;
+  color: #000;
+}
+
+h1,
+h2 {
+  text-transform: uppercase;
+}
+
+a {
+  color: #1a0dab;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  list-style-type: none;
+}
+
+/* ---- Page layout: main column + sidebar on the right ---- */
+
+.page {
+  display: flex;
+  width: calc(var(--page-width) - var(--margin-left));
+  position: relative;
+}
+
+#main {
+  width: calc(var(--page-width) - var(--margin-left) - var(--sidebar-width));
+  padding: 0 0.25in;
+  font-size: 0.7rem;
+}
+
+#aside {
+  width: var(--sidebar-width);
+  padding: 0.6in 0.2in 0 0.2in;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+/* ---- Sidebar ---- */
+
+#aside h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.05in;
+}
+
+#aside section {
+  margin-top: 0.5in;
+}
+
+#aside li {
+  line-height: 1.75;
+}
+
+#aside li > i {
+  width: 1.1rem;
+  text-align: center;
+  color: #000;
+}
+
+#contact li {
+  font-weight: 400;
+}
+
+.print-only {
+  display: none;
+}
+
+/* ---- Title ---- */
+
+#title {
+  margin: 0 0.3in 0.3in 0.55in;
+  line-height: 1.2;
+}
+
+#title h1 {
+  font-size: 1.8rem;
+  line-height: 1.5;
+}
+
+/* ---- Sections ---- */
+
+.main-block {
+  margin-top: 0.1in;
+}
+
+#main h2 {
+  position: relative;
+  top: var(--row-blocks-padding-top);
+  left: calc(var(--date-block-width) + var(--decorator-horizontal-margin));
+  font-size: 1.1rem;
+  color: #555;
+  break-after: avoid;
+}
+
+#main h2 > i {
+  position: absolute;
+  left: var(--title-icon-offset-left);
+  top: 2pt;
+  color: #444;
+}
+
+#main h2::after {
+  content: " ";
+  display: block;
+  position: relative;
+  top: calc(-1 * var(--row-blocks-padding-top));
+  left: calc(-1 * var(--decorator-horizontal-margin));
+  height: calc(var(--row-blocks-padding-top) * 2);
+  border-left: var(--decorator-border);
+  line-height: 0;
+  font-size: 0;
+}
+
+/* ---- Timeline blocks ---- */
+
+.blocks {
+  display: flex;
+  flex-flow: row nowrap;
+  break-inside: avoid;
+}
+
+.blocks > div {
+  padding-top: var(--row-blocks-padding-top);
+}
+
+.date {
+  flex: 0 0 var(--date-block-width);
+  max-width: var(--date-block-width);
+  padding-top: calc(var(--row-blocks-padding-top) + 0.25rem) !important;
+  padding-right: var(--decorator-horizontal-margin);
+  font-size: 0.7rem;
+  line-height: 1;
+  text-align: right;
+}
+
+.date span {
+  display: block;
+  text-align: center;
+}
+
+.date span:nth-child(2)::before {
+  content: "|";
+  display: block;
+  position: relative;
+  top: 0.1rem;
+  height: 1rem;
+}
+
+.decorator {
+  flex: 0 0 0;
+  position: relative;
+  width: 2pt;
+  min-height: 100%;
+  border-left: var(--decorator-border);
+}
+
+.decorator::before {
+  content: " ";
+  position: absolute;
+  top: var(--decorator-outer-offset-top);
+  left: var(--decorator-outer-offset-left);
+  width: var(--decorator-outer-dim);
+  height: var(--decorator-outer-dim);
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.decorator::after {
+  content: " ";
+  position: absolute;
+  top: calc(var(--decorator-outer-offset-top) + var(--decorator-border-width));
+  left: calc(var(--decorator-outer-offset-left) + var(--decorator-border-width));
+  width: calc(var(--decorator-outer-dim) - 2 * var(--decorator-border-width));
+  height: calc(var(--decorator-outer-dim) - 2 * var(--decorator-border-width));
+  border-radius: 50%;
+  background-color: var(--decorator-dot-color);
+}
+
+.blocks:last-child .decorator {
+  margin-bottom: 0.25in;
+}
+
+.details {
+  flex: 1 0 0;
+  padding-left: var(--decorator-horizontal-margin);
+  padding-top: calc(var(--row-blocks-padding-top) - 0.05rem) !important;
+}
+
+.details header {
+  color: #000;
+  overflow: hidden;
+}
+
+.details h3 {
+  font-size: 0.8rem;
+}
+
+.details .place {
+  float: left;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.details .location {
+  float: right;
+  margin-top: 0.25rem;
+}
+
+.details ul {
+  clear: both;
+  margin: 0.12in 0 0.1in 0;
+  padding-left: 0.07in;
+}
+
+.details li {
+  margin: 0 0 0.025in 0;
+  padding-left: 0.6em;
+  text-indent: -0.6em;
+}
+
+.details li::before {
+  content: "• ";
+}
+
+/* Note that sits in the sidebar next to its section (e.g. publications). */
+.main-block {
+  position: relative;
+}
+
+.section-aside {
+  position: absolute;
+  top: 0.9in;
+  /* Shift past #main's right padding (0.25in) into the sidebar. */
+  right: calc(-1 * var(--sidebar-width) - 0.25in);
+  width: var(--sidebar-width);
+  padding: 0 0.2in;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* ---- Screen view: show the CV as a sheet of paper ---- */
+
+@media screen {
+  body {
+    background-color: #dcdcdc;
+    padding: 12px 0;
+  }
+
+  .page {
+    width: var(--page-width);
+    min-height: var(--page-height);
+    margin: 0 auto;
+    padding: var(--margin-top) 0 var(--margin-bottom) var(--margin-left);
+    background: linear-gradient(
+      to left,
+      var(--sidebar-background-color) var(--sidebar-width),
+      #fff var(--sidebar-width)
+    );
+    box-shadow: 0 0 8px #313131;
+  }
+
+}
+
+/* ---- Print: sidebar background, hide web-only links ---- */
+
+@media print {
+  html {
+    background: linear-gradient(
+      to left,
+      var(--sidebar-background-color) var(--sidebar-width),
+      #fff var(--sidebar-width)
+    );
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    padding: var(--margin-top) 0 var(--margin-bottom) 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .web-only {
+    display: none;
+  }
+
+  .print-only {
+    display: block;
+  }
+}

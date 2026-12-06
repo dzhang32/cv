@@ -1,0 +1,34 @@
+[
+  {
+    "skills": ["create-cv"],
+    "query": "Rebuild my CV",
+    "files": ["data/cv.yaml"],
+    "expected_behavior": [
+      "Writes docs/index.html from templates/default/template.html with every in_cv: true entry of work_experience, education, software and academic_articles, in YAML order",
+      "Copies templates/default/cv.css to docs/cv.css",
+      "Runs scripts/print_pdf.sh and writes docs/dz_cv.pdf",
+      "Reads the PDF and reports page count and any layout problems",
+      "Leaves no {{SLOT}} or template comments in docs/index.html"
+    ]
+  },
+  {
+    "skills": ["create-cv"],
+    "query": "I set the Ladder Therapeutics role to in_cv: true and added a 2025 talk with no start date. Regenerate the PDF.",
+    "files": ["data/cv.yaml"],
+    "expected_behavior": [
+      "Includes the Ladder Therapeutics block, dated 2022 as a single year because start equals end",
+      "Renders an entry with only an end year as one date span, with no Present and no separator",
+      "Does not render teaching_positions or conferences, because the default template has no such sections",
+      "Does not edit data/cv.yaml"
+    ]
+  },
+  {
+    "skills": ["create-cv"],
+    "query": "Write me a cover letter for a staff ML engineer role using my CV",
+    "files": [],
+    "expected_behavior": [
+      "Does not invoke create-cv",
+      "Does not change docs/ or data/cv.yaml"
+    ]
+  }
+]

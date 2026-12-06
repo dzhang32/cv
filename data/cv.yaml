@@ -1,0 +1,369 @@
+# CV data, rendered by the create-cv skill (.claude/skills/create-cv).
+#
+# Entry fields:
+#   title        role, degree, project group or paper title (markdown links allowed)
+#   institution  company, university or journal (markdown links allowed)
+#   location     city, shown with a map marker; omit if none
+#   start, end   years; end: null with a start means ongoing ("Present")
+#   in_cv        false keeps the entry here but leaves it out of the CV
+#   bullets      markdown; **bold** lead-ins are used throughout
+#
+# Entries are rendered in file order, so keep each section newest first.
+
+name: David Zhang
+intro: By bridging bioinformatics and engineering, I translate genetic and transcriptomic data into software that delivers real-world impact. I have lead cross-functional projects across the full software development lifecycle from prototyping innovative solutions to implementing and maintaining robust, production-ready pipelines.
+contact:
+  - icon: fas fa-envelope
+    text: dyzhang32@gmail.com
+  - icon: fas fa-user-circle
+    text: '[Website](https://dzhang32.pythonanywhere.com/)'
+  - icon: fab fa-github
+    text: '[GitHub](https://github.com/dzhang32)'
+  - icon: fab fa-linkedin
+    text: '[LinkedIn](https://www.linkedin.com/in/david-zhang32/)'
+  - icon: fab fa-google
+    text: '[Google Scholar](https://scholar.google.com/citations?user=PAcm4wUAAAAJ&hl=en)'
+skills:
+  languages:
+    - name: Python
+      icon: fab fa-python
+    - name: R
+      icon: fab fa-r-project
+    - name: Rust
+      icon: fab fa-rust
+    - name: Bash
+      icon: fas fa-code
+  technologies:
+    - name: Git
+      icon: fab fa-github
+    - name: Nextflow
+      icon: fas fa-project-diagram
+    - name: Docker
+      icon: fab fa-docker
+    - name: AWS
+      icon: fab fa-aws
+    - name: Kubernetes
+      icon: fas fa-cubes
+publications_aside: A complete list of my publications is available via [Google Scholar](https://scholar.google.com/citations?user=PAcm4wUAAAAJ&hl=en)
+sections:
+
+  work_experience:
+    - title: Senior bioinformatics engineer
+      institution: '[CoSyne Therapeutics](https://www.cosyne.com/)'
+      location: London, UK (hybrid)
+      start: 2024
+      end: null
+      in_cv: true
+      bullets:
+        - '**Lead the optimisation and scaling of machine learning tools** for single-cell perturb-seq data comprising millions of cells. Collaborate closely with AI, engineering, and computational biology teams, ensuring key internal stakeholders are consistently informed of progress. Apply these tools to generate actionable insights and inform strategic decisions around company direction.'
+        - '**Design and deploy a data pipeline** to ingest, tidy and version-control data for the CoSyne knowledge graph. Automate the release of the graph to AWS using terraform and CI/CD, improving the efficiency and traceability of data updates.'
+        - '**Build and maintain infrastructure tooling** including docker images, terraform modules, CI/CD workflows and cruft templates to streamline bioinformatics analyses.'
+    - title: Senior bioinformatics software engineer
+      institution: '[Congenica](https://www.congenica.com/)'
+      location: Hinxton, UK (hybrid)
+      start: 2022
+      end: 2024
+      in_cv: true
+      bullets:
+        - '**Developed scalable nextflow pipelines** to process solid tumor DNA-sequencing data covering alignment, variant calling, driver mutation annotation, and therapy matching.'
+        - '**Collaborated with clinical and bioinformatics teams** to investigate driver variant misclassifications. Led the design, refinement, and implementation of solutions within an agile scrum team, effectively translating complex scientific concepts for engineers without a bioinformatics background to ensure accurate and aligned development.'
+        - '**Built python and R packages** to improve the efficiency of clinical verification, reducing time taken by 2 weeks per quarterly release.'
+    - title: Machine learning engineer
+      institution: '[Ladder Therapeutics](https://www.serna.bio/)'
+      location: London, UK (remote)
+      start: 2022
+      end: 2022
+      in_cv: false
+      bullets:
+        - '**Developed python package and standards** to leverage RNA biology and chemistry to accelerate drug discovery.'
+    - title: Bioinformatician internship (2 months)
+      institution: '[Verge Genomics](https://www.vergegenomics.com)'
+      location: London, UK (remote)
+      start: null
+      end: 2021
+      in_cv: true
+      bullets:
+        - '**Created a reproducible aberrant splicing detection pipeline** using docker for drug target discovery in C9orf72 ALS patients.'
+    - title: Research Technician
+      institution: University College London
+      location: London, UK
+      start: 2016
+      end: 2017
+      in_cv: false
+      bullets:
+        - Investigate the impact of genetic variation on the age of onset of dementia and cognition within Down syndrome patients.
+
+  education:
+    - title: PhD, Bioinformatics
+      institution: University College London
+      location: London, UK
+      start: 2017
+      end: 2022
+      in_cv: true
+      bullets:
+        - '**Analysed bulk RNA-sequencing data** with the aim of improving the diagnosis rate of rare disease patients. Focussed on detection of abberant splicing events as a strategy to prioritise pathogenic variants.'
+        - '**Released R/Bioconductor packages** that enable bioinformatics analyses and interpretation. Championed best practices for software development through teaching workshops and courses.'
+    - title: MSc, Neuroscience
+      institution: University College London
+      location: London, UK
+      start: 2015
+      end: 2016
+      in_cv: true
+      bullets:
+        - '**Grade**: Merit (68%)'
+    - title: BSc, Biomedical science
+      institution: University College London
+      location: London, UK
+      start: 2012
+      end: 2015
+      in_cv: true
+      bullets:
+        - '**Grade**: 2:1 (69%)'
+    - title: H.S.
+      institution: Queen Elizabeth's School
+      location: Barnet, UK
+      start: 2007
+      end: 2012
+      in_cv: false
+      bullets:
+        - '**Grades**: Maths (A\*), Biology (A\*), Chemistry (A\*), Sociology (A).'
+
+  software:
+    - title: Web development
+      institution: null
+      location: null
+      start: 2022
+      end: null
+      in_cv: true
+      bullets:
+        - '[Portfolio website](https://dzhang32.pythonanywhere.com): Showcases my favourite open-source contributions. Built with Django and deployed using PythonAnywhere.'
+        - '[automeals](https://github.com/dzhang32/automeals): Automate your meal planning.'
+    - title: Rust packages
+      institution: null
+      location: null
+      start: null
+      end: 2024
+      in_cv: true
+      bullets:
+        - '[tuni](https://github.com/dzhang32/tuni): Unify transcript identifiers across different samples.'
+    - title: Python packages
+      institution: null
+      location: null
+      start: 2021
+      end: 2023
+      in_cv: true
+      bullets:
+        - '[autogroceries](https://github.com/dzhang32/autogroceries): Use Playwright to automate your grocery shop.'
+        - '[rightprice](https://github.com/dzhang32/rightprice): Retrieve the prices of sold properties in the UK.'
+        - '[gust](https://github.com/dzhang32/gust): Generate offshore wind news reports using Claude.'
+        - '[stravaboard](https://github.com/dzhang32/stravaboard): An extendable Streamlit dashboard for tracking Strava runs.'
+    - title: R packages
+      institution: null
+      location: null
+      start: 2020
+      end: 2022
+      in_cv: true
+      bullets:
+        - '[ggtranscript](https://github.com/dzhang32/ggtranscript): Visualising transcript structure and annotation using ggplot2.'
+        - '[dasper](https://github.com/dzhang32/dasper): Detection of aberrant splicing events in RNA-sequencing data.'
+    - title: Data science blog
+      institution: null
+      location: null
+      start: null
+      end: 2021
+      in_cv: false
+      bullets:
+        - Chess-related [blog post](https://towardsdatascience.com/how-has-the-queens-gambit-impacted-the-popularity-of-online-chess-43594efe5a98) was selected for the hand-on-tutorials column in Towards Data Science, which displays pieces that highlight best practices of data science.
+        - Applied popular data science packages in **python** to [analyse](https://github.com/dzhang32/chess) chess.com data.
+
+  teaching_positions:
+    - title: Developing Bioconductor packages
+      institution: University College London
+      location: Virtual Event
+      start: null
+      end: 2020
+      in_cv: true
+      bullets:
+        - Hosted [workshop](https://dzhang32.github.io/biocthis_workshop/) on best practices for developing Bionconductor packages using [biocthis](https://bioconductor.org/packages/release/bioc/html/biocthis.html).
+    - title: Unit testing using testthat edition 3
+      institution: rstats club
+      location: Virtual Event
+      start: null
+      end: 2020
+      in_cv: true
+      bullets:
+        - '[Talk](https://youtu.be/ClAin7vTwq0) regarding unit testing fundamentals, the importance of testing and new features released in the R package testthat edition 3.'
+    - title: R fundamentals
+      institution: Clinician Coders
+      location: London, UK
+      start: 2018
+      end: 2020
+      in_cv: false
+      bullets:
+        - Developed [materials](https://github.com/ClinicianCoders/ClinicianCoders) and lead workshops that aimed to teach R fundamentals to clinicians.
+    - title: RNA-sequencing for diagnostics
+      institution: Kings College London
+      location: London, UK
+      start: 2017
+      end: 2020
+      in_cv: true
+      bullets:
+        - Lectured graduate level students about how transcriptomics can be applied in the diagnostic pipeline.
+
+  academic_articles:
+    - title: '[ggtranscript: an R package for the visualization and interpretation of transcript isoforms using ggplot2](https://academic.oup.com/bioinformatics/article/38/15/3844/6617821)'
+      institution: Bioinformatics
+      location: null
+      start: null
+      end: 2022
+      in_cv: true
+      bullets:
+        - '**Role**: Co-first author, R package developer.'
+    - title: '[Developmental Consequences of Defective ATG7-Mediated Autophagy in Humans](https://www.nejm.org/doi/10.1056/NEJMoa1915722)'
+      institution: The New England Journal of Medicine
+      location: null
+      start: null
+      end: 2021
+      in_cv: true
+      bullets:
+        - '**Role**: Analyst'
+    - title: '[Megadepth: efficient coverage quantification for BigWigs and BAMs](https://academic.oup.com/bioinformatics/article/37/18/3014/6162880)'
+      institution: Bioinformatics
+      location: null
+      start: null
+      end: 2021
+      in_cv: false
+      bullets:
+        - '**Role**: R package developer'
+    - title: Integration of eQTL and Parkinson’s disease GWAS data implicates 11 disease genes
+      institution: Jama Neurology
+      location: null
+      start: null
+      end: 2021
+      in_cv: false
+      bullets:
+        - '**Role**: Co-first author'
+    - title: 'Human-lineage-specific genomic elements: relevance to neurodegenerative disease and APOE transcript usage.'
+      institution: Nature Communications
+      location: null
+      start: null
+      end: 2021
+      in_cv: false
+      bullets:
+        - '**Role**: Analyst.'
+    - title: '[Incomplete annotation of disease-associated genes is limiting our understanding of Mendelian and complex neurogenetic disorders](https://www.science.org/doi/10.1126/sciadv.aay8299)'
+      institution: Science advances
+      location: null
+      start: null
+      end: 2020
+      in_cv: true
+      bullets:
+        - '**Role**: First author, lead analyst.'
+    - title: Regulatory sites for known and novel splicing in human basal ganglia are enriched for disease-relevant information.
+      institution: Nature Communications
+      location: null
+      start: null
+      end: 2020
+      in_cv: false
+      bullets:
+        - '**Role**: Analyst.'
+    - title: Genetic variability in response to Aβ deposition influences Alzheimer’s risk.
+      institution: Brain Communications
+      location: null
+      start: null
+      end: 2019
+      in_cv: false
+      bullets:
+        - '**Role**: Analyst.'
+    - title: 'Duplication of 10q24 locus: broadening the clinical and radiological spectrum.'
+      institution: Eur J Hum Genet
+      location: null
+      start: null
+      end: 2019
+      in_cv: false
+      bullets:
+        - '**Role**: Analyst.'
+    - title: Genetic variation within genes associated with mitochondrial function is significantly associated with later age of onset of Parkinson disease and contributes to disease risk.
+      institution: NPJ Parkinson’s Disease
+      location: null
+      start: null
+      end: 2019
+      in_cv: false
+      bullets:
+        - '**Role**: Data provider.'
+    - title: Variation at the TRIM11 locus modifies Progressive Supranuclear Palsy phenotype.
+      institution: Annals of Neurology
+      location: null
+      start: null
+      end: 2018
+      in_cv: false
+      bullets:
+        - '**Role**: Analyst.'
+
+  conferences:
+    - title: The British Society for Genetic Medicine (BSGM)
+      institution: null
+      location: Virtual Event
+      start: null
+      end: 2021
+      in_cv: false
+      bullets:
+        - '**Talk**: dasper: detecting aberrant splicing events in RNA-sequencing data'
+    - title: EuroBioc
+      institution: null
+      location: Virtual Event
+      start: null
+      end: 2020
+      in_cv: false
+      bullets:
+        - '**Talk**: dasper: detecting aberrant splicing events in RNA-sequencing data'
+    - title: Genomics England Research Conference
+      institution: null
+      location: London, UK
+      start: null
+      end: 2019
+      in_cv: false
+      bullets:
+        - '**Poster**: Predicting disease-causing genes using machine learning'
+    - title: Genomics of Rare Disease
+      institution: null
+      location: Cambridge, UK
+      start: null
+      end: 2019
+      in_cv: false
+      bullets:
+        - '**Poster**: The use of transcriptomics to improve gene annotation'
+        - '**Poster**: Using machine learning to understand and predict genes causing rare neurological disorders'
+        - Awarded prize for the best poster (£100)
+    - title: International Parkinson's Disease Genomics Consortium (IPDGC)
+      institution: null
+      location: Lisbon, Portugal
+      start: null
+      end: 2019
+      in_cv: false
+      bullets:
+        - '**Talk**: Incomplete annotation of disease-associated genes is limiting our understanding of Mendelian and complex neurogenetic disorders'
+    - title: European Society of human genetics (ESHG)
+      institution: null
+      location: Milan, italy
+      start: null
+      end: 2018
+      in_cv: false
+      bullets:
+        - '**Poster**: Incomplete annotation of OMIM genes is likley to be limiting the diagnostics yield from genetic tests.'
+    - title: International Parkinson's Disease Genomics Consortium (IPDGC)
+      institution: null
+      location: Reykjavik, Iceland
+      start: null
+      end: 2018
+      in_cv: false
+      bullets:
+        - '**Poster**: Incomplete annotation of OMIM genes is limiting the diagnostic yield from genetic tests.'
+    - title: World Science Conference Israel (WSCI)
+      institution: null
+      location: Jerusalem, Israel
+      start: null
+      end: 2015
+      in_cv: false
+      bullets:
+        - 1 of 11 UK participants chosen to attend.
