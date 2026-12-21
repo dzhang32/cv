@@ -4,89 +4,109 @@
   Each block marked REPEAT is one example: write one copy per item, then delete
   the REPEAT comments and all other template comments.
 -->
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{NAME}}'s CV</title>
+    <meta name="theme-color" content="#fafbf8" />
+    <title>{{NAME}} | CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Source+Sans+3:ital,wght@0,300..800;1,400&display=swap" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
     <link rel="stylesheet" href="cv.css" />
+    <script src="cv.js" defer></script>
   </head>
   <body>
+    <a class="skip" href="#work-experience">Skip to experience</a>
+
     <div class="page">
-      <main id="main">
-        <header id="title">
+      <header class="masthead">
+        <div class="id">
           <h1>{{NAME}}</h1>
-          <p>{{INTRO}}</p>
-        </header>
+          <ul class="contact">
+            <!-- REPEAT: one li per contact. A bare email becomes a mailto: link. -->
+            <li><i class="{{ICON}}" aria-hidden="true"></i>{{CONTACT}}</li>
+          </ul>
+          <a class="pdf web-only" href="dz_cv.pdf"><i class="fas fa-file-download" aria-hidden="true"></i>Download PDF</a>
+          <a class="print-only site" href="https://dzhang32.github.io/cv/"><i class="fas fa-globe-europe" aria-hidden="true"></i>dzhang32.github.io/cv</a>
+        </div>
+
+        <section class="head-skills" aria-label="Skills">
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <ul class="chips">
+              <!-- REPEAT: one li per skills.languages item. -->
+              <li><i class="{{ICON}}" aria-hidden="true"></i>{{SKILL}}</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Technologies</h3>
+            <ul class="chips">
+              <!-- REPEAT: one li per skills.technologies item. -->
+              <li><i class="{{ICON}}" aria-hidden="true"></i>{{SKILL}}</li>
+            </ul>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <p class="intro">{{INTRO}}</p>
 
         <!-- REPEAT: one section per rendered section, in this order:
-             YAML key           SECTION_ID             SECTION_TITLE           SECTION_ICON
-             work_experience    work-experience        Work Experience         fa-suitcase
-             education          education              Education               fa-graduation-cap
-             software           open-source-software   Open-source software    fa-chart-line
-             academic_articles  selected-publications  Selected Publications   fa-book -->
-        <section class="main-block" id="{{SECTION_ID}}">
-          <h2><i class="fas {{SECTION_ICON}}"></i> {{SECTION_TITLE}}</h2>
-
-          <!-- Only in selected-publications: the publications_aside note.
-               Delete this div from the other sections. -->
-          <div class="section-aside">{{SECTION_ASIDE}}</div>
-
-          <!-- REPEAT: one block per entry with in_cv: true, in file order. -->
-          <div class="blocks">
-            <!-- Dates: start and end -> <span>{{END}}</span><span>{{START}}</span>
-                 start only (ongoing) -> <span>Present</span><span>{{START}}</span>
-                 one year only        -> <span>{{YEAR}}</span>
-                 no dates             -> leave the div empty -->
-            <div class="date"><span>{{END}}</span><span>{{START}}</span></div>
-            <div class="decorator"></div>
-            <div class="details">
+             YAML key           SECTION_ID             SECTION_TITLE
+             work_experience    work-experience        Work experience
+             education          education              Education
+             software           open-source-software   Open-source software
+             academic_articles  selected-publications  Selected publications -->
+        <section class="sec" id="{{SECTION_ID}}">
+          <div class="label">
+            <h2>{{SECTION_TITLE}}</h2>
+            <!-- Only in a section with at least one expandable entry (see below).
+                 Delete it from the other sections. -->
+            <button class="expand-all" type="button" hidden>Expand all</button>
+          </div>
+          <div class="entries">
+            <!-- REPEAT: one article per entry with in_cv: true, in file order.
+                 ENTRY_ID: see "Entry ids" in SKILL.md.
+                 Expandable entries are every work_experience entry and every education
+                 entry with two or more bullets. Only an expandable entry gets the
+                 "expandable" class, the disclose button, and (if it is the first entry
+                 of its section) data-open. Any other entry is <article id="..." class="entry">. -->
+            <article id="{{ENTRY_ID}}" class="entry expandable" data-open>
               <header>
+                <!-- Omit the date p when the entry has no dates. -->
+                <p class="date">{{DATE}}</p>
                 <h3>{{TITLE}}</h3>
-                <!-- Omit .place if no institution; omit .location if no location. -->
-                <span class="place">{{INSTITUTION}}</span>
-                <span class="location"><i class="fas fa-map-marker-alt"></i> {{LOCATION}}</span>
+                <!-- Omit .place if no institution and .loc if no location.
+                     Omit the whole p.meta if both are missing. -->
+                <p class="meta">
+                  <span class="place">{{INSTITUTION}}</span>
+                  <span class="loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{{LOCATION}}</span>
+                </p>
+                <!-- Only in an expandable entry. TITLE_TEXT is the title without markdown links. -->
+                <button class="disclose" type="button" aria-expanded="true" aria-controls="d-{{ENTRY_ID}}" hidden>
+                  <span class="sr">Details for {{TITLE_TEXT}}</span>
+                </button>
               </header>
-              <ul>
-                <!-- REPEAT: one li per bullet. -->
-                <li>{{BULLET}}</li>
-              </ul>
-            </div>
+              <div class="details" id="d-{{ENTRY_ID}}">
+                <ul>
+                  <!-- REPEAT: one li per bullet. -->
+                  <li>{{BULLET}}</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Only in selected-publications, after the last entry: the
+                 publications_aside note. -->
+            <p class="aside">{{PUBLICATIONS_ASIDE}}</p>
           </div>
         </section>
       </main>
-
-      <aside id="aside">
-        <p class="web-only">
-          <a href="https://github.com/dzhang32/cv/raw/gh-pages/dz_cv.pdf"><i class="fas fa-download"></i> Download a PDF of this CV</a>
-        </p>
-        <p class="print-only">View this CV online at <a href="https://dzhang32.github.io/cv/">dzhang32.github.io/cv</a></p>
-
-        <section id="contact">
-          <h2>Contact</h2>
-          <ul>
-            <!-- REPEAT: one li per contact. A bare email becomes a mailto: link. -->
-            <li><i class="{{ICON}}"></i> {{CONTACT}}</li>
-          </ul>
-        </section>
-
-        <section id="languages">
-          <h2>Languages</h2>
-          <ul>
-            <!-- REPEAT: one li per skills.languages item. -->
-            <li><i class="{{ICON}}"></i> {{SKILL}}</li>
-          </ul>
-        </section>
-
-        <section id="technologies">
-          <h2>Technologies</h2>
-          <ul>
-            <!-- REPEAT: one li per skills.technologies item. -->
-            <li><i class="{{ICON}}"></i> {{SKILL}}</li>
-          </ul>
-        </section>
-      </aside>
     </div>
+
+    <footer class="colophon">
+      <p>Built from <a href="https://github.com/dzhang32/cv/blob/main/data/cv.yaml">cv.yaml</a> by a Claude Code skill and printed with headless Chrome.</p>
+    </footer>
   </body>
 </html>

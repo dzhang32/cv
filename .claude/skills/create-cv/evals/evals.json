@@ -5,7 +5,7 @@
     "files": ["data/cv.yaml"],
     "expected_behavior": [
       "Writes docs/index.html from templates/default/template.html with every in_cv: true entry of work_experience, education, software and academic_articles, in YAML order",
-      "Copies templates/default/cv.css to docs/cv.css",
+      "Copies templates/default/cv.css to docs/cv.css and templates/default/cv.js to docs/cv.js",
       "Runs scripts/print_pdf.sh and writes docs/dz_cv.pdf",
       "Reads the PDF and reports page count and any layout problems",
       "Leaves no {{SLOT}} or template comments in docs/index.html"
@@ -17,7 +17,7 @@
     "files": ["data/cv.yaml"],
     "expected_behavior": [
       "Includes the Ladder Therapeutics block, dated 2022 as a single year because start equals end",
-      "Renders an entry with only an end year as one date span, with no Present and no separator",
+      "Renders an entry with only an end year as a single year in p.date, with no Present and no dash",
       "Does not render teaching_positions or conferences, because the default template has no such sections",
       "Does not edit data/cv.yaml"
     ]

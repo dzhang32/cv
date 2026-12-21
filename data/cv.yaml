@@ -11,7 +11,7 @@
 # Entries are rendered in file order, so keep each section newest first.
 
 name: David Zhang
-intro: By bridging bioinformatics and engineering, I translate genetic and transcriptomic data into software that delivers real-world impact. I have lead cross-functional projects across the full software development lifecycle from prototyping innovative solutions to implementing and maintaining robust, production-ready pipelines.
+intro: By bridging bioinformatics and engineering, I translate genetic and transcriptomic data into software that delivers real-world impact. I have led cross-functional projects across the full software development lifecycle from prototyping innovative solutions to implementing and maintaining robust, production-ready pipelines.
 contact:
   - icon: fas fa-envelope
     text: dyzhang32@gmail.com
@@ -101,7 +101,7 @@ sections:
       end: 2022
       in_cv: true
       bullets:
-        - '**Analysed bulk RNA-sequencing data** with the aim of improving the diagnosis rate of rare disease patients. Focussed on detection of abberant splicing events as a strategy to prioritise pathogenic variants.'
+        - '**Analysed bulk RNA-sequencing data** with the aim of improving the diagnosis rate of rare disease patients. Focussed on detection of aberrant splicing events as a strategy to prioritise pathogenic variants.'
         - '**Released R/Bioconductor packages** that enable bioinformatics analyses and interpretation. Championed best practices for software development through teaching workshops and courses.'
     - title: MSc, Neuroscience
       institution: University College London
