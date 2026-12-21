@@ -5,19 +5,6 @@ My CV, hosted on [GitHub Pages](https://dzhang32.github.io/cv/) with a
 
 Claude Code generates it from a YAML data file and an HTML template, using the `create-cv` skill.
 
-## Layout
-
-```
-data/cv.yaml                          # all CV content
-.claude/skills/create-cv/
-  SKILL.md                            # how Claude builds the CV
-  templates/default/template.html     # page structure
-  templates/default/cv.css            # look and print layout
-  scripts/print_pdf.sh                # HTML -> PDF with headless Chrome
-docs/                                 # generated site + PDF (committed)
-.github/workflows/.deploy.yml         # publishes docs/ to gh-pages
-```
-
 ## Update the CV
 
 1. Edit `data/cv.yaml`. Set `in_cv: false` to hide an entry without deleting it.
