@@ -11,7 +11,7 @@
 # Entries are rendered in file order, so keep each section newest first.
 
 name: David Zhang
-intro: By bridging bioinformatics and engineering, I translate genetic and transcriptomic data into software that delivers real-world impact. I have led cross-functional projects across the full software development lifecycle from prototyping innovative solutions to implementing and maintaining robust, production-ready pipelines.
+intro: I work with AI every day, bringing software engineering experience and a background in life sciences to build applications that deliver real-world impact. I have led cross-functional projects across the full development lifecycle, from first prototype to robust, production-ready software and agentic AI workflows.
 contact:
   - icon: fas fa-envelope
     text: dyzhang32@gmail.com
@@ -34,6 +34,12 @@ skills:
     - name: Bash
       icon: fas fa-code
   technologies:
+    - name: Claude Code
+      icon: fas fa-robot
+    - name: Codex
+      icon: fas fa-terminal
+    - name: Agentic workflows
+      icon: fas fa-sitemap
     - name: Git
       icon: fab fa-github
     - name: Nextflow
@@ -48,16 +54,25 @@ publications_aside: A complete list of my publications is available via [Google 
 sections:
 
   work_experience:
+    - title: Senior Expert, AI Engineer
+      institution: '[Novartis](https://www.novartis.com/)'
+      location: London, UK (hybrid)
+      start: 2025
+      end: null
+      in_cv: true
+      bullets:
+        - '**Lead the technical development of enterprise-level agentic AI applications** from proof of concept to production in the highly regulated environment of pharma. Built the first agentic prototype of [PAIR TFL](https://zenodo.org/records/22657362) and now lead its technical development as it scales across the organisation, working with IT, external partners and leadership to align priorities, fit established processes and respond to user feedback.'
+        - '**Won the CDISC AI Innovation Challenge** (TFL generation) as part of the PAIR team, alongside the Applied AI Impact category at the Novartis AI & Systems Excellence Awards.'
+        - '**Enable colleagues to adopt AI** within a GxP environment, developing tooling that supports compliant AI use, such as [synadam](https://github.com/Novartis/synadam) for synthetic clinical trial data, and supporting teams to use and build their own agents and skills.'
     - title: Senior bioinformatics engineer
       institution: '[CoSyne Therapeutics](https://www.cosyne.com/)'
       location: London, UK (hybrid)
       start: 2024
-      end: null
+      end: 2025
       in_cv: true
       bullets:
-        - '**Lead the optimisation and scaling of machine learning tools** for single-cell perturb-seq data comprising millions of cells. Collaborate closely with AI, engineering, and computational biology teams, ensuring key internal stakeholders are consistently informed of progress. Apply these tools to generate actionable insights and inform strategic decisions around company direction.'
-        - '**Design and deploy a data pipeline** to ingest, tidy and version-control data for the CoSyne knowledge graph. Automate the release of the graph to AWS using terraform and CI/CD, improving the efficiency and traceability of data updates.'
-        - '**Build and maintain infrastructure tooling** including docker images, terraform modules, CI/CD workflows and cruft templates to streamline bioinformatics analyses.'
+        - '**Led the optimisation and scaling of machine learning tools** for single-cell perturb-seq data comprising millions of cells. Collaborated closely with AI, engineering, and computational biology teams, ensuring key internal stakeholders were consistently informed of progress. Applied these tools to generate actionable insights and inform strategic decisions around company direction.'
+        - '**Designed and deployed a data pipeline** to ingest, tidy and version-control data for the CoSyne knowledge graph. Automated the release of the graph to AWS using terraform and CI/CD, improving the efficiency and traceability of data updates.'
     - title: Senior bioinformatics software engineer
       institution: '[Congenica](https://www.congenica.com/)'
       location: Hinxton, UK (hybrid)
@@ -67,7 +82,6 @@ sections:
       bullets:
         - '**Developed scalable nextflow pipelines** to process solid tumor DNA-sequencing data covering alignment, variant calling, driver mutation annotation, and therapy matching.'
         - '**Collaborated with clinical and bioinformatics teams** to investigate driver variant misclassifications. Led the design, refinement, and implementation of solutions within an agile scrum team, effectively translating complex scientific concepts for engineers without a bioinformatics background to ensure accurate and aligned development.'
-        - '**Built python and R packages** to improve the efficiency of clinical verification, reducing time taken by 2 weeks per quarterly release.'
     - title: Machine learning engineer
       institution: '[Ladder Therapeutics](https://www.serna.bio/)'
       location: London, UK (remote)
@@ -81,7 +95,7 @@ sections:
       location: London, UK (remote)
       start: null
       end: 2021
-      in_cv: true
+      in_cv: false
       bullets:
         - '**Created a reproducible aberrant splicing detection pipeline** using docker for drug target discovery in C9orf72 ALS patients.'
     - title: Research Technician
@@ -129,12 +143,40 @@ sections:
         - '**Grades**: Maths (A\*), Biology (A\*), Chemistry (A\*), Sociology (A).'
 
   software:
+    - title: Agentic tools
+      institution: null
+      location: null
+      start: null
+      end: 2026
+      in_cv: true
+      bullets:
+        - '[PAIR TFL](https://zenodo.org/records/22657362): Winning entry of the CDISC AI Innovation Challenge for generating clinical tables, figures and listings.'
+        - '[ccsc](https://github.com/dzhang32/ccsc): A Claude Code mod that adds a source-control pane.'
+    - title: Python packages
+      institution: null
+      location: null
+      start: 2021
+      end: null
+      in_cv: true
+      bullets:
+        - '[autogroceries](https://github.com/dzhang32/autogroceries): Use Playwright to automate your grocery shop.'
+        - '[gust](https://github.com/dzhang32/gust): Generate offshore wind news reports using Claude.'
+    - title: R packages
+      institution: null
+      location: null
+      start: 2020
+      end: null
+      in_cv: true
+      bullets:
+        - '[synadam](https://github.com/Novartis/synadam): Generate synthetic ADaM clinical trial data from real data, with patient identifiers masked.'
+        - '[ggtranscript](https://github.com/dzhang32/ggtranscript): Visualising transcript structure and annotation using ggplot2.'
+        - '[dasper](https://github.com/dzhang32/dasper): Detection of aberrant splicing events in RNA-sequencing data.'
     - title: Web development
       institution: null
       location: null
       start: 2022
       end: null
-      in_cv: true
+      in_cv: false
       bullets:
         - '[Portfolio website](https://dzhang32.pythonanywhere.com): Showcases my favourite open-source contributions. Built with Django and deployed using PythonAnywhere.'
         - '[automeals](https://github.com/dzhang32/automeals): Automate your meal planning.'
@@ -146,26 +188,15 @@ sections:
       in_cv: true
       bullets:
         - '[tuni](https://github.com/dzhang32/tuni): Unify transcript identifiers across different samples.'
-    - title: Python packages
+    - title: Python packages (archived)
       institution: null
       location: null
-      start: 2021
-      end: 2023
-      in_cv: true
+      start: 2022
+      end: 2025
+      in_cv: false
       bullets:
-        - '[autogroceries](https://github.com/dzhang32/autogroceries): Use Playwright to automate your grocery shop.'
         - '[rightprice](https://github.com/dzhang32/rightprice): Retrieve the prices of sold properties in the UK.'
-        - '[gust](https://github.com/dzhang32/gust): Generate offshore wind news reports using Claude.'
         - '[stravaboard](https://github.com/dzhang32/stravaboard): An extendable Streamlit dashboard for tracking Strava runs.'
-    - title: R packages
-      institution: null
-      location: null
-      start: 2020
-      end: 2022
-      in_cv: true
-      bullets:
-        - '[ggtranscript](https://github.com/dzhang32/ggtranscript): Visualising transcript structure and annotation using ggplot2.'
-        - '[dasper](https://github.com/dzhang32/dasper): Detection of aberrant splicing events in RNA-sequencing data.'
     - title: Data science blog
       institution: null
       location: null
