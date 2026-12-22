@@ -11,12 +11,12 @@
 # Entries are rendered in file order, so keep each section newest first.
 
 name: David Zhang
-intro: I am an AI engineer, bringing software engineering experience and a background in life sciences to build AI applications that deliver real-world impact. I have led cross-functional projects across the full development lifecycle, from first prototype to robust, production-ready software and agentic AI workflows.
+intro: I am an AI engineer at Novartis. I take agentic AI applications from proof of concept to production, with a background in software engineering and bioinformatics. I have led cross-functional projects across the full development lifecycle.
 contact:
   - icon: fas fa-envelope
     text: dyzhang32@gmail.com
   - icon: fas fa-user-circle
-    text: '[Website](https://dzhang32.pythonanywhere.com/)'
+    text: '[Website](https://dzhang32.github.io/dzwebsite/)'
   - icon: fab fa-github
     text: '[GitHub](https://github.com/dzhang32)'
   - icon: fab fa-linkedin
@@ -178,7 +178,7 @@ sections:
       end: null
       in_cv: false
       bullets:
-        - '[Portfolio website](https://dzhang32.pythonanywhere.com): Showcases my favourite open-source contributions. Built with Django and deployed using PythonAnywhere.'
+        - '[Portfolio website](https://dzhang32.github.io/dzwebsite/): Showcases my favourite open-source contributions. Built with JavaScript and deployed using GitHub Pages.'
         - '[automeals](https://github.com/dzhang32/automeals): Automate your meal planning.'
     - title: Rust packages
       institution: null
