@@ -61,7 +61,7 @@ sections:
       end: null
       in_cv: true
       bullets:
-        - '**Lead the technical development of enterprise-level agentic AI applications** from proof of concept to production in the highly regulated environment of pharma. Built the first agentic prototype of [PAIR TFL](https://zenodo.org/records/22657362) and now lead its technical development as it scales across the organisation, working with IT, external partners and leadership to align priorities, fit established processes and respond to user feedback.'
+        - '**Lead the delivery of enterprise-level agentic AI applications** from proof of concept to production in the highly regulated environment of pharma. Built the first agentic prototype of [PAIR TFL](https://zenodo.org/records/22657362) and now lead its technical development as it scales across the organisation, working with IT, external partners and leadership to align priorities, fit established processes and respond to user feedback.'
         - '**Won the CDISC AI Innovation Challenge** (TFL generation) as part of the PAIR team, alongside the Applied AI Impact category at the Novartis AI & Systems Excellence Awards.'
         - '**Enable colleagues to adopt AI** within a GxP environment, developing tooling that supports compliant AI use, such as [synadam](https://github.com/Novartis/synadam) for synthetic clinical trial data, and supporting teams to use and build their own agents and skills.'
     - title: Senior bioinformatics engineer
