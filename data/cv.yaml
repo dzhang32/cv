@@ -11,7 +11,7 @@
 # Entries are rendered in file order, so keep each section newest first.
 
 name: David Zhang
-intro: I work with AI every day, bringing software engineering experience and a background in life sciences to build applications that deliver real-world impact. I have led cross-functional projects across the full development lifecycle, from first prototype to robust, production-ready software and agentic AI workflows.
+intro: I am an AI engineer, bringing software engineering experience and a background in life sciences to build AI applications that deliver real-world impact. I have led cross-functional projects across the full development lifecycle, from first prototype to robust, production-ready software and agentic AI workflows.
 contact:
   - icon: fas fa-envelope
     text: dyzhang32@gmail.com
